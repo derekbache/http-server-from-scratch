@@ -6,10 +6,14 @@ import (
 )
 
 func main() {
-	serveMux := *http.NewServeMux()
-	server := http.Server{
-		Addr:    ":8080",
-		Handler: &serveMux,
+	port := "8080"
+	filepathRoot := "."
+	mux := http.NewServeMux()
+	mux.Handle("/", http.FileServer(http.Dir(filepathRoot)))
+	srv := &http.Server{
+		Addr:    ":" + port,
+		Handler: mux,
 	}
-	log.Fatal(server.ListenAndServe())
+	log.Printf("Serving files from %s on port: %s\n", filepathRoot, port)
+	log.Fatal(srv.ListenAndServe())
 }
